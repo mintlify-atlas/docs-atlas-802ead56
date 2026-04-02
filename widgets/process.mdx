@@ -1,0 +1,258 @@
+---
+title: "Process"
+description: "Search, sort, filter, group, and manage running processes. Supports tree mode, kill signals, and advanced search queries."
+---
+
+The process widget displays a table of running processes with sorting, searching, grouping, and process control features.
+
+## Components
+
+The process widget has three main components:
+
+- **Process table** — the main view listing all processes
+- **Search sub-widget** — opened with `Ctrl+F` or `/`
+- **Sort menu sub-widget** — opened with `s`, `F6`, or `Delete` (`Fn+Delete` on macOS)
+
+## Columns
+
+By default, the process table displays:
+
+| Column | Description |
+| ------ | ----------- |
+| PID | Process ID |
+| Name | Process name |
+| CPU% | CPU usage percentage (averaged across available threads by default) |
+| Mem% | Memory usage percentage |
+| R/s | Disk reads per second |
+| W/s | Disk writes per second |
+| T.Read | Total amount read from disk |
+| T.Write | Total amount written to disk |
+| User | User running the process |
+| State | Process state |
+| Time | Process uptime |
+
+<Info>
+  On Windows, I/O counters report all reads and writes, not just disk. See the [sysinfo documentation](https://docs.rs/sysinfo/latest/sysinfo/struct.Process.html#method.disk_usage) for details.
+</Info>
+
+When GPU support is enabled (enabled by default on Linux/Windows; use `--disable_gpu` to turn off), two additional columns are available:
+
+| Column | Description |
+| ------ | ----------- |
+| GMem% | GPU memory usage percentage |
+| GPU% | GPU core utilization percentage |
+
+### Configuring columns
+
+You can choose which columns are shown and their order in the config file:
+
+```toml
+[processes]
+columns = ["cpu%", "mem%", "pid", "name", "read", "write", "tread", "twrite", "state", "user", "time", "gmem%", "gpu%"]
+```
+
+## Sorting
+
+Click any column header to sort by that column. Clicking the same header again reverses the sort order.
+
+You can also sort using the sort menu sub-widget (`s` / `F6`). Navigate with arrow keys or the mouse and press `Enter` to apply the sort.
+
+## Grouping
+
+Press `Tab` to group processes with the same name. In group mode:
+
+- The PID column is replaced with a count of processes in each group.
+- CPU, memory, and I/O usage values are summed across the group.
+
+<Note>
+  The process state and user columns are disabled in group mode. Grouping and tree mode cannot be active at the same time.
+</Note>
+
+## Process termination
+
+Press `dd` or `F9` to send a kill signal to the selected process or group.
+
+<Tabs>
+  <Tab title="Unix (Linux, macOS, FreeBSD)">
+    A signal selection menu appears, letting you choose a specific signal to send — for example, `SIGTERM` for a graceful shutdown or `SIGKILL` to force-stop.
+
+    You can suppress this menu and show only a yes/no prompt by using the `--disable_advanced_kill` flag.
+  </Tab>
+  <Tab title="Windows">
+    A simple yes/no confirmation prompt appears. Advanced signal selection is not available on Windows.
+  </Tab>
+</Tabs>
+
+## Tree mode
+
+Press `t` or `F5` to toggle tree mode. Processes are displayed according to their parent-child relationships.
+
+In tree mode you can collapse or expand a process's children:
+
+| Action | Bindings |
+| ------ | -------- |
+| Collapse children | `-`, `+`, or `←`; or left-click the entry |
+| Expand children | `-`, `+`, or `→`; or left-click the entry again |
+| Toggle collapse/expand | `Space` |
+
+<Note>
+  Tree mode and group mode cannot be active at the same time.
+</Note>
+
+## Full command
+
+Press `P` to toggle between showing the full command path and the short process name.
+
+## Search
+
+Press `/` or `Ctrl+F` to open the search sub-widget. By default, typing searches by process name and supports regex.
+
+You can refine searches by enabling case-sensitivity, whole-word matching, or regex mode using the toggle keys in the search sub-widget.
+
+### Keywords
+
+All keywords are case-insensitive. To search for a process name that collides with a keyword, wrap the term in quotes — for example, `"cpu"`.
+
+| Keyword | Example | Description |
+| ------- | ------- | ----------- |
+| _(none)_ | `btm` | Match by process or command name; supports regex |
+| `pid` | `pid=1044` | Match by PID; supports regex |
+| `cpu`, `cpu%` | `cpu > 0.5` | Match by CPU usage percentage; supports comparison operators |
+| `mem`, `mem%` | `mem < 0.5` | Match by memory usage percentage; supports comparison operators |
+| `memb` | `memb > 1000 b` | Match by memory usage in bytes; supports comparison operators |
+| `read`, `r/s`, `rps` | `read = 1 mb` | Match by disk read rate in bytes; supports comparison operators |
+| `write`, `w/s`, `wps` | `write >= 1 kb` | Match by disk write rate in bytes; supports comparison operators |
+| `tread`, `t.read` | `tread <= 1024 gb` | Match by total disk reads in bytes; supports comparison operators |
+| `twrite`, `t.write` | `twrite > 1024 tb` | Match by total disk writes in bytes; supports comparison operators |
+| `user` | `user=root` | Match by user; supports regex |
+| `state` | `state=running` | Match by process state; supports regex |
+| `gmem` | `gmem > 1000 b` | Match by GPU memory in bytes; supports comparison operators |
+| `gmem%` | `gmem% < 0.5` | Match by GPU memory percentage; supports comparison operators |
+| `gpu%` | `gpu% > 0` | Match by GPU utilization percentage; supports comparison operators |
+| `()` | `(cpu > 0.5 AND mem < 0.5) OR pid=1` | Group conditions together |
+
+### Comparison operators
+
+| Operator | Description |
+| -------- | ----------- |
+| `=` | Equal to |
+| `>` | Strictly greater than |
+| `<` | Strictly less than |
+| `>=` | Greater than or equal to |
+| `<=` | Less than or equal to |
+
+### Logical operators
+
+The `and` operator takes precedence over `or`. All operators are case-insensitive.
+
+| Operator | Usage | Description |
+| -------- | ----- | ----------- |
+| `and`, `&&`, _(space)_ | `btm and cpu > 0.5` | Both conditions must be true |
+| `or`, `\|\|` | `btm or firefox` | At least one condition must be true |
+
+### Units
+
+All units are case-insensitive.
+
+| Unit | Meaning |
+| ---- | ------- |
+| `B` | Bytes |
+| `KB` | Kilobytes |
+| `MB` | Megabytes |
+| `GB` | Gigabytes |
+| `TB` | Terabytes |
+| `KiB` | Kibibytes |
+| `MiB` | Mebibytes |
+| `GiB` | Gibibytes |
+| `TiB` | Tebibytes |
+
+## Key bindings
+
+Key bindings are case-sensitive.
+
+### Process table
+
+| Binding | Action |
+| ------- | ------ |
+| `↑` / `k` | Move up |
+| `↓` / `j` | Move down |
+| `gg` / `Home` | Jump to the first entry |
+| `G` / `End` | Jump to the last entry |
+| `dd` / `F9` | Send a kill signal to the selected process |
+| `c` | Sort by CPU usage (press again to reverse) |
+| `m` | Sort by memory usage (press again to reverse) |
+| `p` | Sort by PID (press again to reverse) |
+| `n` | Sort by process name (press again to reverse) |
+| `M` | Sort by GPU memory usage (press again to reverse) |
+| `C` | Sort by GPU utilization (press again to reverse) |
+| `I` | Invert the current sort order |
+| `Tab` | Toggle grouping processes by name |
+| `P` | Toggle full command / short process name |
+| `%` | Toggle memory display between percentage and value |
+| `t` / `F5` | Toggle tree mode |
+| `z` | Toggle hiding kernel threads |
+| `Ctrl+F` / `/` | Open the search sub-widget |
+| `s` / `F6` / `Delete` | Open the sort menu sub-widget |
+
+### Sort sub-widget
+
+| Binding | Action |
+| ------- | ------ |
+| `↑` / `k` | Move up |
+| `↓` / `j` | Move down |
+| `gg` / `Home` | Jump to the first entry |
+| `G` / `End` | Jump to the last entry |
+| `Enter` | Sort the process table by the selected column |
+| `Esc` | Close the sort sub-widget |
+
+### Search sub-widget
+
+| Binding | Action |
+| ------- | ------ |
+| `←` / `h` / `Alt+h` | Move cursor left |
+| `→` / `l` / `Alt+l` | Move cursor right |
+| `Ctrl+a` | Jump to the start of the search query |
+| `Ctrl+e` | Jump to the end of the search query |
+| `Ctrl+u` | Clear the current search query |
+| `Ctrl+w` | Delete the word behind the cursor |
+| `Ctrl+h` / `Backspace` | Delete the character behind the cursor |
+| `Delete` (`Fn+Delete` on macOS) | Delete the character at the cursor |
+| `Alt+c` / `F1` | Toggle case-sensitive matching |
+| `Alt+w` / `F2` | Toggle whole-word matching |
+| `Alt+r` / `F3` | Toggle regex mode |
+| `Esc` | Close the search sub-widget (filter is retained) |
+
+## Mouse bindings
+
+### Process table
+
+| Binding | Action |
+| ------- | ------ |
+| Scroll up/down | Scroll through the process list |
+| Left click (column header) | Sort or reverse-sort by that column |
+| Left click (entry) | Select an entry; in tree mode, collapse or expand children |
+
+### Sort sub-widget
+
+| Binding | Action |
+| ------- | ------ |
+| Left click | Select an entry |
+
+## CLI flags
+
+| Flag | Description |
+| ---- | ----------- |
+| `-S`, `--case_sensitive` | Enable case-sensitive search by default |
+| `-u`, `--current_usage` | Calculate CPU% as a percentage of current usage instead of total |
+| `--disable_advanced_kill` | Show only yes/no kill prompt, even on Unix-like systems |
+| `--read_only` | Prevent all system-affecting actions (e.g. stopping processes) |
+| `--get_threads` | Also gather process thread information |
+| `-g`, `--group_processes` | Group processes by name by default (no effect if `--tree` is set) |
+| `--hide_k_threads` | Hide kernel threads by default |
+| `--process_memory_as_value` | Show process memory as an absolute value by default |
+| `--process_command` | Show the full command path instead of the process name by default |
+| `-R`, `--regex` | Enable regex search by default |
+| `-T`, `--tree` | Use tree mode by default |
+| `--tree_collapse` | Collapse the process tree by default |
+| `-n`, `--unnormalized_cpu` | Show CPU% without averaging across CPU cores |
+| `-W`, `--whole_word` | Enable whole-word matching by default |

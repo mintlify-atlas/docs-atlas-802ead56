@@ -1,0 +1,43 @@
+---
+title: "Basic Mode"
+description: "A simplified, graph-free layout for bottom inspired by htop."
+---
+
+Basic mode is a special layout that removes all graphs and provides an interface resembling a stripped-down version of htop. It is useful when you want a cleaner, lower-overhead view of your system.
+
+## Enabling basic mode
+
+<Tabs>
+  <Tab title="Command line">
+    ```bash
+    btm -b
+
+    # or
+
+    btm --basic
+    ```
+  </Tab>
+  <Tab title="Config file">
+    ```toml
+    [flags]
+    basic = true
+    ```
+  </Tab>
+</Tabs>
+
+## Notes
+
+In basic mode, widgets that use tables — temperatures, processes, disks, and batteries — are shown one at a time. To switch between them, either click the arrow buttons or use the widget selection shortcuts (for example, `Ctrl+Left` or `H`).
+
+<Warning>
+  Widget expansion and custom layouts are disabled in basic mode.
+</Warning>
+
+## Key bindings
+
+Basic mode follows the same key bindings as normal mode with two differences:
+
+- Widget expansion (`e`) is disabled.
+- While the memory widget is selected, pressing `%` toggles the memory display between total usage and percentage.
+
+See [General Usage](/usage/general-usage#key-bindings) for the full list of global key bindings.

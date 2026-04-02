@@ -1,0 +1,224 @@
+---
+title: "Config file"
+description: "Persistent configuration for btm using a TOML config file."
+---
+
+For persistent configuration, bottom supports a TOML config file. Settings in the config file persist across runs without needing to pass flags every time.
+
+## Default config file location
+
+If you don't specify a config file, bottom looks for one at the following locations depending on your OS:
+
+<Tabs>
+  <Tab title="macOS">
+    bottom checks these paths in order:
+
+    ```
+    $HOME/Library/Application Support/bottom/bottom.toml
+    $HOME/.config/bottom/bottom.toml
+    $XDG_CONFIG_HOME/bottom/bottom.toml
+    ```
+  </Tab>
+  <Tab title="Linux">
+    bottom checks these paths in order:
+
+    ```
+    $HOME/.config/bottom/bottom.toml
+    $XDG_CONFIG_HOME/bottom/bottom.toml
+    ```
+  </Tab>
+  <Tab title="Windows">
+    ```
+    C:\Users\<USER>\AppData\Roaming\bottom\bottom.toml
+    ```
+  </Tab>
+</Tabs>
+
+<Note>
+  If no config file exists at the expected path, bottom will automatically create one with default values.
+</Note>
+
+## Custom config file location
+
+To use a config file at a different path, pass `-C` or `--config_location`:
+
+```bash
+btm -C ~/.config/btm/my-config.toml
+btm --config_location /path/to/bottom.toml
+```
+
+## JSON Schema support
+
+The config file has [JSON Schema](https://json-schema.org/) support. If your editor supports JSON Schema validation, you can add the schema URL to the top of your config file for autocompletion and inline validation:
+
+```toml
+"$schema" = "https://github.com/ClementTsang/bottom/raw/main/schema/schema.json"
+```
+
+## The `[flags]` section
+
+Most [command-line options](/configuration/command-line-options) have config file equivalents under `[flags]`. Flags set here are applied on every run. Command-line flags passed explicitly at runtime take precedence over values in this section.
+
+```toml
+[flags]
+hide_avg_cpu = true
+rate = "1s"
+temperature_type = "f"
+tree = true
+```
+
+### All `[flags]` options
+
+| Field | Type | Description |
+|---|---|---|
+| `hide_avg_cpu` | Boolean | Hides the average CPU usage entry. |
+| `average_cpu_row` | Boolean | Moves the average CPU entry to its own row in basic mode. |
+| `dot_marker` | Boolean | Uses a dot marker for graphs. |
+| `rate` | String or unsigned int (ms) | Sets the refresh rate (e.g. `"1s"`, `500`). |
+| `cpu_left_legend` | Boolean | Puts the CPU chart legend on the left side. |
+| `current_usage` | Boolean | Sets process CPU% based on current CPU rather than total. |
+| `unnormalized_cpu` | Boolean | Shows process CPU% without normalizing over number of cores. |
+| `group_processes` | Boolean | Groups processes with the same name by default. |
+| `case_sensitive` | Boolean | Enables case-sensitive search by default. |
+| `whole_word` | Boolean | Enables whole-word matching in search by default. |
+| `regex` | Boolean | Enables regex search by default. |
+| `basic` | Boolean | Hides graphs and uses a basic layout. |
+| `battery` | Boolean | Shows the battery widget in non-custom layouts. |
+| `temperature_type` | String | Temperature unit: `"c"`, `"f"`, `"k"`, `"celsius"`, `"fahrenheit"`, `"kelvin"`. |
+| `default_time_value` | String or unsigned int (ms) | Default time value for graphs (e.g. `"60s"`, `60000`). |
+| `time_delta` | String or unsigned int (ms) | Amount of time changed when zooming (e.g. `"15s"`, `15000`). |
+| `autohide_time` | Boolean | Temporarily shows the time scale in graphs (hides after a moment). |
+| `hide_time` | Boolean | Hides the time scale from graphs. |
+| `default_widget_type` | String | Sets the default widget type. One of `"cpu"`, `"proc"`, `"net"`, `"temp"`, `"mem"`, `"disk"`. |
+| `default_widget_count` | Unsigned int | Sets which N'th instance of `default_widget_type` is the default. |
+| `expanded` | Boolean | Expand the default widget on startup. |
+| `disable_click` | Boolean | Disables mouse clicks. |
+| `disable_keys` | Boolean | Disables keyboard shortcuts. |
+| `hide_table_gap` | Boolean | Hides spacing between table headers and entries. |
+| `show_table_scroll_position` | Boolean | Shows scroll position tracker in table widget titles. |
+| `use_old_network_legend` | Boolean | (Deprecated) Uses the older separate network legend. |
+| `network_use_binary_prefix` | Boolean | Displays the network widget with binary prefixes. |
+| `network_use_bytes` | Boolean | Displays the network widget using bytes. |
+| `network_use_log` | Boolean | Displays the network widget with a log scale. |
+| `show_packets` | Boolean | Displays packet rate and average packet size in the network widget. |
+| `memory_legend` | String | Legend position for the memory widget. One of `"none"`, `"top-left"`, `"top"`, `"top-right"`, `"left"`, `"right"`, `"bottom-left"`, `"bottom"`, `"bottom-right"`. |
+| `network_legend` | String | Legend position for the network widget. Same values as `memory_legend`. |
+| `process_memory_as_value` | Boolean | Shows process memory as a value instead of percentage by default. |
+| `tree` | Boolean | Defaults to tree mode in the process widget. |
+| `tree_collapse` | Boolean | Collapses the process tree by default. |
+| `process_command` | Boolean | Shows processes as their full command by default. |
+| `disable_advanced_kill` | Boolean | Hides advanced process stop options on Unix-like systems. |
+| `read_only` | Boolean | Prevents actions that affect the system (e.g. killing processes). |
+| `hide_k_threads` | Boolean | Hides kernel threads by default. |
+| `disable_gpu` | Boolean | Disables NVIDIA and AMD GPU data collection. |
+| `enable_cache_memory` | Boolean | Enables collecting and displaying cache and buffer memory. |
+| `free_arc` | Boolean | Subtracts freeable ARC from memory usage. |
+| `retention` | String | How much data is stored at once (e.g. `"10m"`, `"1h"`). |
+
+## Widget-specific sections
+
+Beyond `[flags]`, you can configure individual widgets with their own sections.
+
+### `[cpu]`
+
+```toml
+[cpu]
+# One of "all" (default), "average"/"avg"
+default = "average"
+```
+
+### `[processes]`
+
+```toml
+[processes]
+columns = ["cpu%", "mem%", "pid", "name", "read", "write", "tread", "twrite", "state", "user", "time", "gmem%", "gpu%"]
+```
+
+### `[disk]`
+
+```toml
+[disk]
+columns = ["Disk", "Mount", "Used", "Free", "Total", "Used%", "R/s", "W/s"]
+default_sort = "Disk"
+
+[disk.name_filter]
+is_list_ignored = true
+list = ["/dev/sda\\d+"]
+regex = true
+case_sensitive = false
+whole_word = false
+
+[disk.mount_filter]
+is_list_ignored = true
+list = ["/mnt/.*", "/boot"]
+regex = true
+case_sensitive = false
+whole_word = true
+```
+
+### `[temperature]`
+
+```toml
+[temperature]
+# Sort by temperature value; default sorts by sensor name
+default_sort = "Temp"
+
+[temperature.sensor_filter]
+is_list_ignored = true
+list = ["cpu", "wifi"]
+regex = false
+case_sensitive = false
+whole_word = false
+```
+
+### `[network]`
+
+```toml
+[network.interface_filter]
+is_list_ignored = true
+list = ["virbr0.*"]
+regex = true
+case_sensitive = false
+whole_word = false
+```
+
+## Sample config file
+
+```toml
+[flags]
+rate = "1s"
+temperature_type = "c"
+default_time_value = "60s"
+time_delta = 15000
+tree = false
+group_processes = false
+hide_avg_cpu = false
+dot_marker = false
+battery = false
+retention = "10m"
+memory_legend = "top-right"
+network_legend = "top-right"
+
+[cpu]
+default = "all"
+
+[processes]
+columns = ["pid", "name", "cpu%", "mem%", "read", "write", "user", "state"]
+
+[disk]
+columns = ["Disk", "Mount", "Used", "Free", "Total", "Used%", "R/s", "W/s"]
+
+[styles]
+theme = "default"
+```
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Layout" href="/configuration/layout">
+    Customize the widget layout using TOML row and column definitions.
+  </Card>
+  <Card title="Styling & Themes" href="/configuration/styling">
+    Apply built-in themes or define custom colors for every component.
+  </Card>
+</CardGroup>

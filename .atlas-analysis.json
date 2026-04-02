@@ -1,0 +1,81 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "bottom (btm)",
+  "projectDescription": "A customizable cross-platform graphical process/system monitor for the terminal, supporting Linux, macOS, and Windows.",
+  "theme": "palm",
+  "primaryColor": "#9c9c9c",
+  "lightColor": "#3e3d3d",
+  "darkColor": "#dbdada",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "installation", "quickstart"]
+          },
+          {
+            "group": "Usage",
+            "pages": [
+              "usage/general-usage",
+              "usage/basic-mode",
+              "usage/keybindings"
+            ]
+          },
+          {
+            "group": "Widgets",
+            "pages": [
+              "widgets/cpu",
+              "widgets/memory",
+              "widgets/network",
+              "widgets/process",
+              "widgets/disk",
+              "widgets/temperature",
+              "widgets/battery"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/command-line-options",
+              "configuration/config-file",
+              "configuration/layout",
+              "configuration/styling"
+            ]
+          },
+          {
+            "group": "Support & Troubleshooting",
+            "pages": [
+              "support/platforms",
+              "support/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Real-time CPU, memory, and network usage graphs with time-zoom support",
+    "Advanced process management with search, sort, tree mode, and kill signals",
+    "Customizable widget layouts via TOML config file",
+    "Built-in and custom color themes (Nord, Gruvbox, and more)",
+    "Cross-platform support for Linux, macOS, and Windows",
+    "Basic mode (htop-inspired) for a simplified interface",
+    "GPU monitoring support for NVIDIA and AMD",
+    "Battery widget for laptop users",
+    "Shell auto-completion for Bash, Zsh, Fish, PowerShell, Nushell, and more"
+  ],
+  "publicApiSurface": [
+    "btm (binary entry point)",
+    "--basic / -b (basic mode flag)",
+    "--config_location / -C (config file path)",
+    "--theme <SCHEME> (built-in color themes)",
+    "--rate / -r (data refresh rate)",
+    "--tree / -T (process tree mode)",
+    "--expanded / -e (start in expanded mode)",
+    "[[row]] layout configuration in TOML",
+    "[styles] theming configuration in TOML",
+    "[flags] persistent flags configuration in TOML"
+  ]
+}

@@ -1,0 +1,199 @@
+---
+title: "Troubleshooting"
+description: "Solutions and workarounds for known issues with bottom (btm)."
+---
+
+This page covers known issues and their solutions. If your problem isn't listed here, feel free to open a [discussion on GitHub](https://github.com/ClementTsang/bottom/discussions/new/).
+
+<AccordionGroup>
+
+  <Accordion title="Graph points look broken or strange">
+    bottom uses [braille characters](https://en.wikipedia.org/wiki/Braille_Patterns) to draw graphs. If your terminal font does not include braille glyphs, or your terminal is not configured to render them, the graphs will appear as garbled symbols or empty boxes.
+
+    **Fix 1 — Use dot markers instead**
+
+    Use the `--dot_marker` flag to render graphs with dots rather than braille characters. This has broader font support at the cost of lower resolution:
+
+    ```bash
+    btm --dot_marker
+    ```
+
+    You can also set this permanently in your config file:
+
+    ```toml
+    [flags]
+    dot_marker = true
+    ```
+
+    **Fix 2 — Install a font with braille support**
+
+    A better long-term fix is to install a font that includes braille glyphs and configure your terminal to use it. Good options include:
+
+    - [UBraille](https://yudit.org/download/fonts/UBraille/)
+    - [Iosevka](https://github.com/be5invis/Iosevka)
+
+    <Tabs>
+      <Tab title="Linux / macOS">
+        The exact steps depend on your terminal emulator, but common approaches include:
+
+        - Uninstall `gnu-free-fonts` if installed — it is known to interfere with braille rendering.
+        - Install `ttf-symbola` or `ttf-ubraille` so your terminal can fall back to them automatically.
+        - Configure your terminal to use a specific font for the `U+2800`–`U+28FF` range. For example, in Kitty:
+
+          ```
+          symbol_map U+2800-U+28FF Symbola
+          ```
+
+        For additional solutions, see:
+        - [gotop issue #18](https://github.com/cjbassi/gotop/issues/18) — covers the same braille rendering problem.
+        - [ratatui FAQ](https://ratatui.rs/faq/#some-characters-appear-to-be-missing--look-weird) — ratatui is the underlying rendering library bottom uses.
+      </Tab>
+      <Tab title="Windows / PowerShell">
+        <Warning>
+          Back up your registry before making changes if you are not familiar with the registry editor.
+        </Warning>
+
+        The following steps use [Iosevka](https://github.com/be5invis/Iosevka) as an example:
+
+        <Steps>
+          <Step title="Install the font">
+            Download and install Iosevka (or your chosen braille-capable font).
+          </Step>
+          <Step title="Open the registry editor">
+            Press `Win+R`, type `regedit`, and press Enter. Alternatively, search for "Registry Editor" in the Start Menu.
+          </Step>
+          <Step title="Navigate to the console font key">
+            Go to:
+
+            ```
+            HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Console\TrueTypeFont
+            ```
+          </Step>
+          <Step title="Add a new string value">
+            Right-click in the right pane and select **New → String Value**. Set the **Name** to a unique string of zeros not already in use (e.g. `000`). Set the **Data** to the font name (e.g. `Iosevka`).
+          </Step>
+          <Step title="Set the font in your terminal">
+            Open Command Prompt or PowerShell, right-click the title bar, and open **Properties**. Go to the **Font** tab and select your newly registered font.
+          </Step>
+        </Steps>
+      </Tab>
+    </Tabs>
+  </Accordion>
+
+  <Accordion title="Can't see all temperature sensors on Windows">
+    This is a known issue. Some temperature sensors require administrator privileges to be read.
+
+    To work around this, run `btm` as an administrator:
+
+    ```bash
+    # Right-click Command Prompt or PowerShell and choose "Run as administrator", then:
+    btm
+    ```
+
+    <Note>
+      Not all sensors may be exposed even with elevated privileges, depending on hardware and driver support.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Dual batteries on Windows not reported separately (e.g. ThinkPads)">
+    This is a known limitation with how batteries are detected on Windows. Systems with multiple batteries (such as certain ThinkPad models) may only show a single combined battery entry rather than individual entries.
+
+    There is no workaround at this time. This is tracked as an upstream issue with the battery detection library.
+  </Accordion>
+
+  <Accordion title="Temperature sensors missing on WSL">
+    This is a known limitation of WSL. The Linux environment running inside WSL may not have access to the host machine's hardware temperature sensors, depending on how the host exposes them.
+
+    There is no workaround — this is a constraint of the WSL architecture.
+
+    <Note>
+      For full hardware sensor access, run bottom natively on Linux or Windows rather than inside WSL.
+    </Note>
+  </Accordion>
+
+  <Accordion title="WSL2 reported values don't match Task Manager">
+    This is a known limitation of WSL2. Due to how WSL2 virtualizes resources, the memory, CPU, and process data reported by bottom inside WSL2 may not match what Windows Task Manager shows for the same system.
+
+    There is no fix — the discrepancy is inherent to the WSL2 architecture.
+  </Accordion>
+
+  <Accordion title="Can't see all processes or process data on macOS">
+    macOS restricts access to certain process information for non-privileged users. Running bottom with elevated privileges can expose additional data:
+
+    ```bash
+    sudo btm
+    ```
+
+    <Warning>
+      Only grant root privileges to software you trust. Before using `sudo btm`, make sure you understand what the program does and that you obtained it from a trusted source.
+
+      Alternatively, you can adapt the steps from the [htop wiki for running without sudo on macOS](https://github.com/hishamhm/htop/wiki/macOS:-run-without-sudo) to apply to bottom. This grants specific entitlements rather than full root access — **please review the security implications before proceeding**.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Config file isn't working">
+    **Check the formatting**
+
+    Config files use [TOML](https://toml.io/en/) format. A common mistake is placing options under the wrong table header. For example, to set temperature units:
+
+    ```toml
+    [flags]
+    temperature_type = "f"
+    ```
+
+    To set a custom color:
+
+    ```toml
+    [styles.tables.headers]
+    color = "LightBlue"
+    ```
+
+    You can use the [sample config files](https://github.com/ClementTsang/bottom/tree/main/sample_configs) as a reference. If your editor supports [JSON Schema](https://json-schema.org/), bottom's schema can help validate your config as you edit it.
+
+    **Check the config file location**
+
+    Make sure bottom is reading the file you expect. Default locations by OS:
+
+    | OS      | Default config location                                                                                                                 |
+    | ------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+    | macOS   | `$HOME/Library/Application Support/bottom/bottom.toml`<br/>`~/.config/bottom/bottom.toml`<br/>`$XDG_CONFIG_HOME/bottom/bottom.toml`    |
+    | Linux   | `~/.config/bottom/bottom.toml`<br/>`$XDG_CONFIG_HOME/bottom/bottom.toml`                                                               |
+    | Windows | `C:\Users\<USER>\AppData\Roaming\bottom\bottom.toml`                                                                                    |
+
+    To use a config file at a custom path, pass the `-C` or `--config_location` flag:
+
+    ```bash
+    btm -C /path/to/your/bottom.toml
+    ```
+  </Accordion>
+
+  <Accordion title="Snap install shows blank widgets or missing data">
+    When installed via Snap, bottom may lack the permissions needed to read system data. Grant the required interfaces with:
+
+    ```bash
+    sudo snap connect bottom:mount-observe
+    sudo snap connect bottom:hardware-observe
+    sudo snap connect bottom:system-observe
+    sudo snap connect bottom:process-control
+    ```
+
+    After running these commands, restart bottom. See the [Snapcraft interface management docs](https://snapcraft.io/docs/interface-management) for more detail.
+  </Accordion>
+
+  <Accordion title="No NVIDIA GPU information with a musl binary">
+    The NVIDIA GPU monitoring interface (`nvml`) only works with `glibc`-linked binaries. Musl-based builds cannot load `nvml` and will not report any NVIDIA GPU data.
+
+    This affects both Linux and Windows musl builds.
+
+    **Fix:** Use a `glibc`-based binary. In the [releases](https://github.com/ClementTsang/bottom/releases), these are labeled as `gnu` binaries or are the non-`musl` packages.
+
+    <Note>
+      This limitation comes from NVIDIA's `nvml` library itself. See [this NVIDIA forum post](https://forums.developer.nvidia.com/t/provide-driver-for-muslc-to-install-it-in-musl-distros/219586/7) for background.
+    </Note>
+  </Accordion>
+
+</AccordionGroup>
+
+## Still having issues?
+
+If none of the above resolves your problem, open a [GitHub discussion](https://github.com/ClementTsang/bottom/discussions/new/) and describe what you're seeing. Include your OS, architecture, bottom version (`btm --version`), and any relevant config.

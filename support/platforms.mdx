@@ -1,0 +1,74 @@
+---
+title: "Platform Support"
+description: "Officially and unofficially supported operating systems and architectures for bottom (btm)."
+---
+
+bottom targets a range of platforms with varying levels of testing and maintenance. Understanding the distinction between official and unofficial support helps set expectations when running or building `btm` on your system.
+
+## Official support
+
+Officially supported platforms are tested in CI on every release. Issues reported on these platforms will be investigated and fixed where possible.
+
+| Operating System | Architectures              | Support level |
+| ---------------- | -------------------------- | ------------- |
+| macOS            | `x86_64`, `aarch64`        | Official      |
+| Linux            | `x86_64`, `i686`, `aarch64` | Official      |
+| Windows          | `x86_64`, `i686`           | Official      |
+
+Binaries are built and tested using the most recent stable Rust release at the time of each release.
+
+## Unofficial support
+
+<Warning>
+  Unofficially supported platforms may compile and run, but are not regularly tested in CI. Bugs or missing features on these platforms may not be fixed.
+</Warning>
+
+Systems outside the official list may still work. The degree of support varies — some platforms are verified to compile in CI, while others have been tested by community members.
+
+| Platform             | Architecture(s)                                          | Notes                                     |
+| -------------------- | -------------------------------------------------------- | ----------------------------------------- |
+| FreeBSD              | `x86_64`                                                 | Known to compile/run                      |
+| Linux                | `armv6`, `armv7`                                         | Tested to compile in CI                   |
+| Linux                | `powerpc64le`                                            | Tested to compile in CI                   |
+| Linux                | `riscv64gc`                                              | Tested to compile in CI; runs on Allwinner D1 Nezha |
+| Linux                | `loongarch64`                                            | Listed as compiling/working               |
+| Android              | `arm64`                                                  | May compile/work                          |
+| Windows              | `arm64`                                                  | May compile/work                          |
+
+<Note>
+  Some unofficially supported platforms (such as FreeBSD) may eventually be promoted to official support.
+</Note>
+
+## Rust version requirement
+
+bottom requires **stable Rust**, with a minimum supported Rust version (MSRV) of **1.85**. If you are building from source and encounter build failures, ensure your toolchain meets this requirement:
+
+```bash
+rustup update stable
+rustc --version
+```
+
+## Feature flags
+
+bottom's default build includes the following optional feature flags:
+
+| Feature   | Description                              | Included by default |
+| --------- | ---------------------------------------- | ------------------- |
+| `battery` | Battery usage widget                     | Yes                 |
+| `nvidia`  | NVIDIA GPU monitoring via `nvml`         | Yes (via `gpu`)     |
+| `gpu`     | GPU monitoring (enables `nvidia`)        | Yes                 |
+| `zfs`     | ZFS pool I/O stats                       | Yes                 |
+
+These are all bundled together under the `deploy` feature, which is the default. To build without one or more of these features, pass `--no-default-features` and explicitly list the features you need:
+
+```bash
+cargo build --release --no-default-features --features "battery,zfs"
+```
+
+<Note>
+  NVIDIA GPU support (`nvidia`/`gpu`) relies on `nvml`, which only works with `glibc`-linked binaries. Musl-based builds will not report NVIDIA GPU data. See [Troubleshooting](/support/troubleshooting) for details.
+</Note>
+
+## Still need help?
+
+If you encounter issues on any platform, see the [Troubleshooting](/support/troubleshooting) page, or open a discussion on [GitHub](https://github.com/ClementTsang/bottom/discussions/new/).

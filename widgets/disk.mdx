@@ -1,0 +1,99 @@
+---
+title: "Disk"
+description: "View disk and partition usage, free space, and I/O read/write rates in a sortable table."
+---
+
+The disk widget provides a table of disk and partition information, including capacity, usage, and I/O rates.
+
+## Features
+
+The disk widget displays the following columns for each disk or partition:
+
+| Column | Description |
+| ------ | ----------- |
+| Disk | Disk or partition name |
+| Mount | Mount point |
+| Used | Amount of space used |
+| Free | Amount of space available |
+| Total | Total disk capacity |
+| Used% | Percentage of space used |
+| R/s | Read rate (per second) |
+| W/s | Write rate (per second) |
+
+## Key bindings
+
+Key bindings are case-sensitive.
+
+| Binding | Action |
+| ------- | ------ |
+| `↑` / `k` | Move up |
+| `↓` / `j` | Move down |
+| `gg` / `Home` | Jump to the first entry |
+| `G` / `End` | Jump to the last entry |
+| `d` | Sort by disk name (press again to reverse) |
+| `m` | Sort by mount point (press again to reverse) |
+| `u` | Sort by amount used (press again to reverse) |
+| `n` | Sort by amount free (press again to reverse) |
+| `t` | Sort by total space (press again to reverse) |
+| `p` | Sort by percentage used (press again to reverse) |
+| `r` | Sort by read rate (press again to reverse) |
+| `w` | Sort by write rate (press again to reverse) |
+
+## Mouse bindings
+
+| Binding | Action |
+| ------- | ------ |
+| Left click | Select an entry |
+
+## Configuration
+
+### Columns
+
+Choose which columns to show and their order:
+
+```toml
+[disk]
+columns = ["Disk", "Mount", "Used", "Free", "Total", "Used%", "R/s", "W/s"]
+```
+
+### Default sort order
+
+Set the default sort column (defaults to disk name):
+
+```toml
+[disk]
+default_sort = "R/s"
+```
+
+Use any valid column name from the list above. If the column name is not present in the active column list, the first column is used instead.
+
+### Filtering entries
+
+Filter entries by disk name or mount point using `[disk.name_filter]` and `[disk.mount_filter]`:
+
+```toml
+[disk.name_filter]
+# Whether to ignore entries that match the list. Defaults to true.
+is_list_ignored = true
+
+# A list of name patterns to filter.
+list = ["/dev/sda"]
+
+# Whether to use regex. Defaults to false.
+regex = true
+
+# Whether to be case-sensitive. Defaults to false.
+case_sensitive = false
+
+# Whether to require matching the whole word. Defaults to false.
+whole_word = false
+
+[disk.mount_filter]
+is_list_ignored = true
+list = ["/mnt/.*", "/"]
+regex = true
+case_sensitive = false
+whole_word = true
+```
+
+Both filters can be used at the same time. Set `is_list_ignored = false` to show only entries that match the list, rather than hiding them.

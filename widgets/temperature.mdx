@@ -1,0 +1,93 @@
+---
+title: "Temperature"
+description: "View current readings from hardware temperature sensors, including CPU, GPU, and other system components."
+---
+
+The temperature widget displays a table of hardware temperature sensors and their current readings.
+
+## Features
+
+The temperature widget shows the sensor name and its current temperature. Nvidia and AMD GPU temperatures are included by default on Linux and Windows (use `--disable_gpu` to disable).
+
+## Key bindings
+
+Key bindings are case-sensitive.
+
+| Binding | Action |
+| ------- | ------ |
+| `↑` / `k` | Move up |
+| `↓` / `j` | Move down |
+| `gg` / `Home` | Jump to the first entry |
+| `G` / `End` | Jump to the last entry |
+| `t` | Sort by temperature (press again to reverse) |
+| `s` | Sort by sensor name (press again to reverse) |
+
+## Mouse bindings
+
+| Binding | Action |
+| ------- | ------ |
+| Left click | Select an entry |
+
+## CLI flags
+
+### Temperature units
+
+| Flag | Description |
+| ---- | ----------- |
+| `-c`, `--celsius` | Display temperatures in Celsius (default) |
+| `-f`, `--fahrenheit` | Display temperatures in Fahrenheit |
+| `-k`, `--kelvin` | Display temperatures in Kelvin |
+
+### GPU sensors
+
+| Flag | Description |
+| ---- | ----------- |
+| `--disable_gpu` | Disable collecting and displaying GPU temperature data (Linux/Windows) |
+
+## Platform notes
+
+<AccordionGroup>
+  <Accordion title="Windows">
+    Some temperature sensors may require administrator privileges to read. If the widget appears empty or incomplete, try running `btm` as an administrator.
+  </Accordion>
+  <Accordion title="WSL (Windows Subsystem for Linux)">
+    WSL does not expose hardware temperature sensors to the Linux environment. The temperature widget may show no data when running under WSL.
+  </Accordion>
+</AccordionGroup>
+
+## Configuration
+
+### Default sort order
+
+Set the default sort column (defaults to sensor name):
+
+```toml
+[temperature]
+default_sort = "Temp"
+```
+
+Valid values are `"Temp"` (sort by temperature) or `"Sensor"` (sort by sensor name).
+
+### Filtering sensors
+
+Filter which sensors appear in the widget using `[temperature.sensor_filter]`:
+
+```toml
+[temperature.sensor_filter]
+# Whether to ignore entries that match the list. Defaults to true.
+is_list_ignored = true
+
+# A list of sensor name patterns to filter.
+list = ["cpu", "wifi"]
+
+# Whether to use regex. Defaults to false.
+regex = false
+
+# Whether to be case-sensitive. Defaults to false.
+case_sensitive = false
+
+# Whether to require matching the whole word. Defaults to false.
+whole_word = false
+```
+
+Set `is_list_ignored = false` to show only sensors that match the list, rather than hiding them.

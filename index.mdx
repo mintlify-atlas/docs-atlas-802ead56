@@ -1,97 +1,65 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "bottom (btm)"
+description: "A customizable cross-platform graphical process/system monitor for the terminal. Supports Linux, macOS, and Windows."
 ---
 
-## Setting up
+**bottom** (command: `btm`) is a terminal-based process and system monitor inspired by tools like htop, gotop, and gtop. It provides real-time graphical views of your system's CPU, memory, network, disks, and processes — all from within your terminal.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install bottom on Linux, macOS, or Windows using your preferred package manager or pre-built binary.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get up and running in minutes with your first bottom session.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Configuration" icon="sliders" href="/configuration/config-file">
+    Customize bottom's behavior, layout, and appearance via TOML config file or command-line flags.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Widgets" icon="chart-line" href="/widgets/cpu">
+    Explore all available widgets: CPU, memory, network, processes, disks, temperature, and battery.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What bottom monitors
 
-Everything you need to create world-class documentation.
+<CardGroup cols={3}>
+  <Card title="CPU" icon="microchip" href="/widgets/cpu">
+    Per-core and average CPU usage over time with zoomable graphs.
+  </Card>
+  <Card title="Memory" icon="memory" href="/widgets/memory">
+    RAM, swap, cache, and GPU memory usage with real-time graphs.
+  </Card>
+  <Card title="Network" icon="network-wired" href="/widgets/network">
+    Upload and download rates with configurable display options.
+  </Card>
+  <Card title="Processes" icon="list" href="/widgets/process">
+    Search, sort, filter, and manage running processes. Send kill signals.
+  </Card>
+  <Card title="Disk" icon="hard-drive" href="/widgets/disk">
+    Disk capacity and I/O usage across all mounted drives.
+  </Card>
+  <Card title="Temperature" icon="thermometer" href="/widgets/temperature">
+    Hardware temperature sensors across your system.
+  </Card>
+</CardGroup>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## Key features
 
-## Need inspiration?
+- **Cross-platform** — Runs on Linux, macOS, and Windows
+- **Customizable layouts** — Arrange widgets in any configuration via TOML
+- **Theming** — Built-in Nord and Gruvbox themes, or define your own colors
+- **Process management** — Search with regex, tree mode, kill signals (including specific Unix signals)
+- **GPU support** — NVIDIA and AMD GPU memory and utilization monitoring
+- **Shell completions** — Bash, Zsh, Fish, PowerShell, Nushell, Elvish, and Fig
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Steps>
+  <Step title="Install bottom">
+    Install `btm` via Cargo, your system package manager, or download a pre-built binary. See [Installation](/installation).
+  </Step>
+  <Step title="Run it">
+    Launch bottom by running `btm` in your terminal. Press `?` at any time to see available keybindings.
+  </Step>
+  <Step title="Configure (optional)">
+    Create a config file at `~/.config/bottom/bottom.toml` to customize layout, themes, and behavior. See [Configuration](/configuration/config-file).
+  </Step>
+</Steps>

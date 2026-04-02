@@ -1,0 +1,88 @@
+---
+title: "Network"
+description: "Monitor network RX (download) and TX (upload) rates and totals over time with a zoomable graph."
+---
+
+The network widget provides a visual representation of network input and output per second, alongside the total amount received and transmitted.
+
+## Features
+
+The legend displays:
+
+- Current RX (receive/download) and TX (transmit/upload) rates per second
+- Total amount received and transmitted
+
+The y-axis automatically scales based on the visible values. By default it uses a linear scale with base-10 units (kilobits, gigabits, etc.). You can change the units to bytes, switch to a logarithmic scale, or use base-2 units (kibibits, gibibits, etc.) via CLI flags.
+
+The time range shown on the graph is adjustable from 30 seconds to 600 seconds.
+
+## Key bindings
+
+Key bindings are case-sensitive.
+
+| Binding | Action |
+| ------- | ------ |
+| `+` | Zoom in (decrease time range) |
+| `-` | Zoom out (increase time range) |
+| `=` | Reset zoom |
+
+## Mouse bindings
+
+| Binding | Action |
+| ------- | ------ |
+| Scroll up/down | Zoom in or out of the graph |
+
+## CLI flags
+
+| Flag | Description |
+| ---- | ----------- |
+| `--network_legend <POSITION>` | Where to place the legend for the network chart widget |
+| `--network_use_bytes` | Display network rates in bytes instead of bits |
+| `--network_use_binary_prefix` | Use binary prefixes (KiB, MiB, GiB) instead of decimal (KB, MB, GB) |
+| `--network_use_log` | Use a logarithmic scale on the y-axis |
+| `--show_packets` | Display packet rate (packets/s) and average packet size in the widget |
+
+## Configuration
+
+### Filtering interfaces
+
+You can filter which network interfaces appear in the widget using `[network.interface_filter]`:
+
+```toml
+[network.interface_filter]
+# Whether to ignore entries that match the list. Defaults to true.
+is_list_ignored = true
+
+# A list of interface name patterns to filter.
+list = ["virbr0.*"]
+
+# Whether to use regex. Defaults to false.
+regex = true
+
+# Whether to be case-sensitive. Defaults to false.
+case_sensitive = false
+
+# Whether to require matching the whole word. Defaults to false.
+whole_word = false
+```
+
+### Colors
+
+Set colors under `[styles.network]`:
+
+| Option | Description | Example |
+| ------ | ----------- | ------- |
+| `rx_color` | Color of the RX (download) label and graph line | `rx_color = "Red"` |
+| `tx_color` | Color of the TX (upload) label and graph line | `tx_color = "#ffffff"` |
+| `rx_total_color` | Color of the total RX label in basic mode | `rx_total_color = "0, 0, 0"` |
+| `tx_total_color` | Color of the total TX label in basic mode | `tx_total_color = "#000"` |
+
+```toml
+[styles.network]
+rx_color = "LightBlue"
+tx_color = "LightYellow"
+rx_total_color = "Blue"
+tx_total_color = "Yellow"
+```
+
+Colors can be specified as named colors (e.g. `"Red"`), hex values (e.g. `"#ff0000"`), or RGB triples (e.g. `"255, 0, 0"`).

@@ -1,0 +1,230 @@
+---
+title: "Keybindings Reference"
+description: "Complete reference for all keyboard and mouse bindings across every bottom widget."
+---
+
+<Note>
+  Key bindings are generally case-sensitive. For example, `G` and `g` are different bindings.
+</Note>
+
+## Global bindings
+
+These bindings are available at all times, regardless of which widget is selected.
+
+| Binding | Action |
+|---|---|
+| `q`, `Ctrl+c` | Quit |
+| `Esc` | Close dialog windows, search, widgets, or exit expanded mode |
+| `Ctrl+r` | Reset display and any collected data |
+| `f` | Freeze/unfreeze updating with new data |
+| `?` | Open help menu |
+| `e` | Toggle expanding the currently selected widget |
+| `Ctrl+Up`, `Shift+Up`, `K`, `W` | Select the widget above |
+| `Ctrl+Down`, `Shift+Down`, `J`, `S` | Select the widget below |
+| `Ctrl+Left`, `Shift+Left`, `H`, `A` | Select the widget on the left |
+| `Ctrl+Right`, `Shift+Right`, `L`, `D` | Select the widget on the right |
+| `Up`, `k` | Move up within a widget |
+| `Down`, `j` | Move down within a widget |
+| `Left`, `h`, `Alt+h` | Move left within a widget |
+| `Right`, `l`, `Alt+l` | Move right within a widget |
+| `gg`, `Home` | Jump to the first entry |
+| `G`, `End` | Jump to the last entry |
+| `Page Up`, `Page Down` | Scroll up/down a table by a page |
+| `Ctrl+u` | Scroll up a table by half a page |
+| `Ctrl+d` | Scroll down a table by half a page |
+
+**Mouse:**
+
+| Binding | Action |
+|---|---|
+| Left click | Selects the widget |
+
+---
+
+## CPU widget
+
+### Graph
+
+| Binding | Action |
+|---|---|
+| `+` | Zoom in (decrease time range) |
+| `-` | Zoom out (increase time range) |
+| `=` | Reset zoom |
+
+### Legend
+
+| Binding | Action |
+|---|---|
+| `Up`, `k` | Move up |
+| `Down`, `j` | Move down |
+| `gg`, `Home` | Jump to the first entry |
+| `G`, `End` | Jump to the last entry |
+
+**Mouse:**
+
+| Binding | Action |
+|---|---|
+| Scroll (graph) | Zoom in or out of the graph |
+| Scroll (legend) | Scroll through entries |
+| Left click (legend) | Select a CPU thread/average to display |
+
+---
+
+## Memory widget
+
+| Binding | Action |
+|---|---|
+| `+` | Zoom in (decrease time range) |
+| `-` | Zoom out (increase time range) |
+| `=` | Reset zoom |
+
+**Mouse:**
+
+| Binding | Action |
+|---|---|
+| Scroll | Zoom in or out of the graph |
+
+---
+
+## Network widget
+
+| Binding | Action |
+|---|---|
+| `+` | Zoom in (decrease time range) |
+| `-` | Zoom out (increase time range) |
+| `=` | Reset zoom |
+
+**Mouse:**
+
+| Binding | Action |
+|---|---|
+| Scroll | Zoom in or out of the graph |
+
+---
+
+## Process widget
+
+### Process table
+
+| Binding | Action |
+|---|---|
+| `Up`, `k` | Move up |
+| `Down`, `j` | Move down |
+| `gg`, `Home` | Jump to the first entry |
+| `G`, `End` | Jump to the last entry |
+| `dd`, `F9` | Send a kill signal to the selected process |
+| `c` | Sort by CPU usage (press again to reverse) |
+| `m` | Sort by memory usage (press again to reverse) |
+| `p` | Sort by PID (press again to reverse) |
+| `n` | Sort by process name (press again to reverse) |
+| `M` | Sort by GPU memory usage (press again to reverse) |
+| `C` | Sort by GPU usage (press again to reverse) |
+| `I` | Invert the current sort order |
+| `Tab` | Toggle grouping processes with the same name |
+| `P` | Toggle between full command and process name |
+| `%` | Toggle between values and percentages for memory usage |
+| `t`, `F5` | Toggle tree mode |
+| `z` | Toggle hiding kernel threads |
+| `Ctrl+f`, `/` | Open the search sub-widget |
+| `s`, `F6`, `Delete` (`Fn+Delete` on macOS) | Open the sort sub-widget |
+
+**Mouse:**
+
+| Binding | Action |
+|---|---|
+| Scroll | Scroll through the table |
+| Left click (column header) | Sort by that column, or reverse if already sorting by it |
+| Left click (entry) | Select the entry; in tree mode, collapse or expand its children |
+
+### Search sub-widget
+
+| Binding | Action |
+|---|---|
+| `Left`, `h`, `Alt+h` | Move the cursor left |
+| `Right`, `l`, `Alt+l` | Move the cursor right |
+| `Ctrl+a` | Jump to the start of the search query |
+| `Ctrl+e` | Jump to the end of the search query |
+| `Ctrl+u` | Clear the current search query |
+| `Ctrl+w` | Delete the word behind the cursor |
+| `Ctrl+h`, `Backspace` | Delete the character behind the cursor |
+| `Delete` (`Fn+Delete` on macOS) | Delete the character at the cursor |
+| `Alt+c`, `F1` | Toggle case-sensitive matching |
+| `Alt+w`, `F2` | Toggle whole-word matching |
+| `Alt+r`, `F3` | Toggle regex matching |
+| `Esc` | Close the search widget (filter is retained) |
+
+### Sort sub-widget
+
+| Binding | Action |
+|---|---|
+| `Up`, `k` | Move up |
+| `Down`, `j` | Move down |
+| `gg`, `Home` | Jump to the first entry |
+| `G`, `End` | Jump to the last entry |
+| `Enter` | Sort the process table by the selected column |
+| `Esc` | Close the sort sub-widget |
+
+**Mouse:**
+
+| Binding | Action |
+|---|---|
+| Left click | Select an entry |
+
+---
+
+## Temperature widget
+
+| Binding | Action |
+|---|---|
+| `Up`, `k` | Move up |
+| `Down`, `j` | Move down |
+| `gg`, `Home` | Jump to the first entry |
+| `G`, `End` | Jump to the last entry |
+| `t` | Sort by temperature (press again to reverse) |
+| `s` | Sort by sensor name (press again to reverse) |
+
+**Mouse:**
+
+| Binding | Action |
+|---|---|
+| Left click | Select an entry |
+
+---
+
+## Disk widget
+
+| Binding | Action |
+|---|---|
+| `Up`, `k` | Move up |
+| `Down`, `j` | Move down |
+| `gg`, `Home` | Jump to the first entry |
+| `G`, `End` | Jump to the last entry |
+| `d` | Sort by disk name (press again to reverse) |
+| `m` | Sort by mount point (press again to reverse) |
+| `u` | Sort by amount used (press again to reverse) |
+| `n` | Sort by amount free (press again to reverse) |
+| `t` | Sort by total space (press again to reverse) |
+| `p` | Sort by percentage used (press again to reverse) |
+| `r` | Sort by read rate (press again to reverse) |
+| `w` | Sort by write rate (press again to reverse) |
+
+**Mouse:**
+
+| Binding | Action |
+|---|---|
+| Left click | Select an entry |
+
+---
+
+## Battery widget
+
+| Binding | Action |
+|---|---|
+| `Left`, `h`, `Alt+h` | Move to the previous battery entry |
+| `Right`, `l`, `Alt+l` | Move to the next battery entry |
+
+**Mouse:**
+
+| Binding | Action |
+|---|---|
+| Left click | Select a battery entry |

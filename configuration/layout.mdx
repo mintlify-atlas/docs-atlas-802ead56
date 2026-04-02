@@ -1,0 +1,148 @@
+---
+title: "Layout"
+description: "Customize the btm widget layout using rows, columns, and nested widgets in your config file."
+---
+
+bottom supports fully customizable layouts via the config file. Layouts are defined using TOML arrays of tables (`[[row]]`).
+
+## Structure
+
+Layouts are built from three levels of nesting:
+
+- **`[[row]]`** — A horizontal row across the full width of the terminal.
+- **`[[row.child]]`** — A column or widget inside a row.
+- **`[[row.child.child]]`** — A widget nested inside a column.
+
+Each level accepts a `ratio` field to control proportional sizing. If `ratio` is not set, it defaults to `1`.
+
+<Note>
+  A `[[row.child]]` entry is treated as a widget when it has a `type` field. It is treated as a column when it contains `[[row.child.child]]` entries instead.
+</Note>
+
+## Widget types
+
+The `type` field on a widget accepts any of the following values:
+
+| Type value | Widget |
+|---|---|
+| `"cpu"` | CPU chart and legend |
+| `"mem"`, `"memory"` | Memory chart |
+| `"net"`, `"network"` | Network chart and legend |
+| `"proc"`, `"process"`, `"processes"` | Process table and search |
+| `"temp"`, `"temperature"` | Temperature table |
+| `"disk"` | Disk table |
+| `"empty"` | An empty space (useful for padding) |
+| `"batt"`, `"battery"` | Battery statistics |
+
+## Example layout
+
+The following layout creates two rows with a 1:2 height ratio:
+
+```toml
+[[row]]
+  [[row.child]]
+  type = "cpu"
+
+[[row]]
+  ratio = 2
+  [[row.child]]
+    ratio = 4
+    type = "mem"
+  [[row.child]]
+    ratio = 3
+    [[row.child.child]]
+      type = "temp"
+    [[row.child.child]]
+      type = "disk"
+```
+
+This layout produces:
+
+- **Row 1** — Full-width CPU widget. Height ratio `1`.
+- **Row 2** — Two columns with a 4:3 width ratio. Height ratio `2`.
+  - **Column 1** — Memory widget.
+  - **Column 2** — Two equal-height rows: temperature on top, disk below.
+
+## Default layout
+
+The default layout used when no custom layout is defined:
+
+```toml
+[[row]]
+  ratio = 30
+  [[row.child]]
+  type = "cpu"
+
+[[row]]
+  ratio = 40
+  [[row.child]]
+    ratio = 4
+    type = "mem"
+  [[row.child]]
+    ratio = 3
+    [[row.child.child]]
+      type = "temp"
+    [[row.child.child]]
+      type = "disk"
+
+[[row]]
+  ratio = 30
+  [[row.child]]
+    type = "net"
+  [[row.child]]
+    type = "proc"
+    default = true
+```
+
+## Ratio field
+
+The `ratio` field controls how much space a row or column takes relative to its siblings. For example, rows with ratios `30`, `40`, `30` divide the terminal height in a 3:4:3 proportion.
+
+```toml
+[[row]]
+  ratio = 1   # Takes 1/3 of the height
+
+[[row]]
+  ratio = 2   # Takes 2/3 of the height
+```
+
+If no `ratio` is set on any sibling, all siblings share space equally.
+
+## Duplicate widgets
+
+You can use the same widget type more than once in a layout. For example, you can have two process widgets side by side:
+
+```toml
+[[row]]
+  [[row.child]]
+    type = "proc"
+  [[row.child]]
+    type = "proc"
+```
+
+## Empty widgets
+
+Use `"empty"` as a placeholder to leave space in a layout without showing a widget:
+
+```toml
+[[row]]
+  [[row.child]]
+    type = "cpu"
+  [[row.child]]
+    type = "empty"
+```
+
+## Setting the default widget
+
+Add `default = true` to a widget entry to make it the focused widget when bottom starts:
+
+```toml
+[[row]]
+  [[row.child]]
+    type = "proc"
+    default = true
+```
+
+<Tip>
+  You can also control the default widget using the `--default_widget_type` and `--default_widget_count` flags, or their `[flags]` config equivalents.
+</Tip>

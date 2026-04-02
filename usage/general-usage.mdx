@@ -1,0 +1,75 @@
+---
+title: "General Usage"
+description: "How to run bottom, navigate between widgets, and use global keybindings."
+---
+
+## Running bottom
+
+Launch bottom from your terminal:
+
+```bash
+btm
+```
+
+For a summary of available command-line flags:
+
+```bash
+# Short overview
+btm -h
+
+# Full details
+btm --help
+```
+
+You can also view keybindings and basic usage from within the app at any time by pressing `?`.
+
+## Widget selection
+
+bottom displays several widgets at once. To interact with a specific widget — for example, to scroll a table or trigger widget-specific keys — you first need to select it.
+
+- **Mouse:** click anywhere inside the widget.
+- **Keyboard:** use `Ctrl+Direction` (or the alternatives listed in the key bindings table below) to move focus between widgets.
+
+## Expansion
+
+By default, all widgets are visible simultaneously in a dashboard layout. If you want to focus on a single widget and give it all available terminal space, you can expand it.
+
+Press `e` while a widget is selected to expand it. All other widgets are hidden.
+
+To return to the normal view, press `e` again or press `Esc`.
+
+## Key bindings
+
+<Note>
+  Key bindings are generally case-sensitive. For example, `G` and `g` are different bindings.
+</Note>
+
+These bindings work globally across the application. You can also view them in-app with `?`.
+
+| Binding | Action |
+|---|---|
+| `q`, `Ctrl+c` | Quit |
+| `Esc` | Close dialog windows, search, widgets, or exit expanded mode |
+| `Ctrl+r` | Reset display and any collected data |
+| `f` | Freeze/unfreeze updating with new data |
+| `?` | Open help menu |
+| `e` | Toggle expanding the currently selected widget |
+| `Ctrl+Up`, `Shift+Up`, `K`, `W` | Select the widget above |
+| `Ctrl+Down`, `Shift+Down`, `J`, `S` | Select the widget below |
+| `Ctrl+Left`, `Shift+Left`, `H`, `A` | Select the widget on the left |
+| `Ctrl+Right`, `Shift+Right`, `L`, `D` | Select the widget on the right |
+| `Up`, `k` | Move up within a widget |
+| `Down`, `j` | Move down within a widget |
+| `Left`, `h`, `Alt+h` | Move left within a widget |
+| `Right`, `l`, `Alt+l` | Move right within a widget |
+| `gg`, `Home` | Jump to the first entry |
+| `G`, `End` | Jump to the last entry |
+| `Page Up`, `Page Down` | Scroll up/down a table by a page |
+| `Ctrl+u` | Scroll up a table by half a page |
+| `Ctrl+d` | Scroll down a table by half a page |
+
+## Mouse bindings
+
+| Binding | Action |
+|---|---|
+| Left click | Selects the widget |

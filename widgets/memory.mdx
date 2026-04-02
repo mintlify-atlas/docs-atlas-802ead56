@@ -1,0 +1,80 @@
+---
+title: "Memory"
+description: "Track RAM, swap, cache, buffer, and GPU memory usage over time with a real-time graph."
+---
+
+The memory widget provides a visual representation of system memory usage over time. It displays RAM and swap usage by default, and can optionally show cache, buffer, and GPU memory.
+
+## Features
+
+The legend shows current usage as both a percentage and an absolute value in binary units (KiB, MiB, GiB, etc.). If the total RAM or swap available is 0, that entry is automatically hidden from the legend and graph.
+
+The time range shown on the graph is adjustable from 30 seconds to 600 seconds.
+
+**Optional data sources:**
+
+- **GPU memory** — Nvidia and AMD GPU memory is shown by default on Linux and Windows. Use `--disable_gpu` to turn this off.
+- **Cache and buffer memory** — Enable with `--enable_cache_memory`.
+
+## Key bindings
+
+Key bindings are case-sensitive.
+
+| Binding | Action |
+| ------- | ------ |
+| `+` | Zoom in (decrease time range) |
+| `-` | Zoom out (increase time range) |
+| `=` | Reset zoom |
+
+## Mouse bindings
+
+| Binding | Action |
+| ------- | ------ |
+| Scroll up/down | Zoom in or out of the graph |
+
+## How memory values are calculated
+
+<AccordionGroup>
+  <Accordion title="Linux">
+    Memory usage is calculated from `/proc/meminfo` using the following formula (based on htop's implementation):
+
+    ```
+    MemTotal - MemFree - Buffers - (Cached + SReclaimable - Shmem)
+    ```
+  </Accordion>
+  <Accordion title="Windows">
+    Swap is calculated by querying `Get-Counter "\Paging File(*)\% Usage"`. Note that there are other valid methods of representing swap on Windows (e.g. using `GetPerformanceInfo`) that may produce slightly different values.
+  </Accordion>
+</AccordionGroup>
+
+## CLI flags
+
+| Flag | Description |
+| ---- | ----------- |
+| `--memory_legend <POSITION>` | Where to place the legend for the memory chart widget |
+| `--enable_cache_memory` | Enable collecting and displaying cache and buffer memory |
+| `--free_arc` | Subtract freeable ARC from memory (useful on systems with ZFS) |
+| `--disable_gpu` | Disable collecting and displaying GPU memory (Linux/Windows) |
+
+## Configuration
+
+Set colors under `[styles.memory]`:
+
+| Option | Description | Example |
+| ------ | ----------- | ------- |
+| `ram_color` | Color of the RAM label and graph line | `ram_color = "Red"` |
+| `swap_color` | Color of the swap label and graph line | `swap_color = "255, 0, 255"` |
+| `cache_color` | Color of the cache label and graph line (no effect on Windows) | `cache_color = "#ffffff"` |
+| `arc_color` | Color of the ARC label and graph line | `arc_color = "Blue"` |
+| `gpu_colors` | Colors for each GPU's memory label and graph line, applied in order | `gpu_colors = ["Red", "Blue", "Green"]` |
+
+```toml
+[styles.memory]
+ram_color = "LightBlue"
+swap_color = "LightYellow"
+cache_color = "LightGreen"
+arc_color = "LightMagenta"
+gpu_colors = ["LightCyan", "LightRed"]
+```
+
+Colors can be specified as named colors (e.g. `"Red"`), hex values (e.g. `"#ff0000"`), or RGB triples (e.g. `"255, 0, 0"`).

@@ -1,0 +1,79 @@
+---
+title: "Introduction"
+description: "bottom (btm) is a customizable cross-platform graphical process/system monitor for the terminal, supporting Linux, macOS, and Windows."
+---
+
+## What is bottom?
+
+`bottom` (command: `btm`) is a terminal-based process and system monitor written in Rust. It gives you a real-time, graphical view of your system's health — CPU, memory, network, disk, temperatures, battery, and running processes — all inside your terminal.
+
+It is inspired by tools like [htop](https://github.com/htop-dev/htop), [gtop](https://github.com/aksakalli/gtop), and [gotop](https://github.com/xxxserxxx/gotop), but aims to be more customizable and cross-platform.
+
+Current version: **0.12.3**
+
+## Key features
+
+<CardGroup cols={2}>
+  <Card title="CPU monitoring" icon="microchip">
+    Real-time CPU usage graphs at both the average and per-core level, with zooming support.
+  </Card>
+  <Card title="Memory & swap" icon="memory">
+    RAM and swap usage over time, visualized as scrolling graphs.
+  </Card>
+  <Card title="Network I/O" icon="network-wired">
+    Inbound and outbound network traffic graphs with adjustable time intervals.
+  </Card>
+  <Card title="Process management" icon="list-tree">
+    Sort, search, filter, and kill processes. Supports tree mode to visualize parent-child relationships.
+  </Card>
+  <Card title="Disk, temperature & battery" icon="hard-drive">
+    Disk capacity and usage, hardware temperature sensors, and battery charge status.
+  </Card>
+  <Card title="GPU support" icon="display">
+    Optional NVIDIA GPU monitoring via the `gpu` feature flag (enabled by default in release builds).
+  </Card>
+  <Card title="Customizable layout" icon="table-columns">
+    Rearrange widgets into any layout you want via the config file.
+  </Card>
+  <Card title="Theming" icon="palette">
+    Built-in color themes (e.g. `--theme gruvbox`) and full custom color support through the config file.
+  </Card>
+</CardGroup>
+
+## Platform support
+
+### Officially supported
+
+| Platform | Architectures               |
+| -------- | --------------------------- |
+| Linux    | `x86_64`, `i686`, `aarch64` |
+| macOS    | `x86_64`, `aarch64`         |
+| Windows  | `x86_64`, `i686`            |
+
+These platforms are tested in CI and issues on them will be addressed when possible.
+
+### Unofficially supported
+
+The following platforms may work but are not tested or officially maintained:
+
+| Platform | Architectures                                          |
+| -------- | ------------------------------------------------------ |
+| FreeBSD  | `x86_64`                                               |
+| Linux    | `armv6`, `armv7`, `powerpc64le`, `riscv64gc`, `loongarch64` |
+| Android  | `arm64`                                                |
+| Windows  | `arm64`                                                |
+
+<Note>
+  Unofficially supported platforms may have missing features, broken behavior, or no CI coverage. Use them at your own discretion.
+</Note>
+
+## Get started
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install bottom via your preferred package manager or download a pre-built binary.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Launch btm, learn the basic keybindings, and start monitoring your system in minutes.
+  </Card>
+</CardGroup>

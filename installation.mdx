@@ -1,0 +1,318 @@
+---
+title: "Installation"
+description: "Install bottom (btm) 0.12.3 using your preferred package manager, or download a pre-built binary for Linux, macOS, or Windows."
+---
+
+<Note>
+  Check the [Introduction](/introduction) page for the list of officially supported platforms and architectures before installing.
+</Note>
+
+## Package managers
+
+<Tabs>
+  <Tab title="Linux">
+    <Tabs>
+      <Tab title="Cargo">
+        Install the [`bottom`](https://crates.io/crates/bottom) crate from crates.io. Requires a stable Rust toolchain.
+
+        ```bash
+        # Update to the latest stable Rust toolchain first
+        rustup update stable
+
+        # Install from crates.io (recommended)
+        cargo install bottom --locked
+        ```
+
+        <Tip>
+          The `--locked` flag uses the exact dependency versions from `Cargo.lock`, which is recommended for reproducible builds. Omit it only if you need to resolve dependency conflicts.
+        </Tip>
+      </Tab>
+      <Tab title="Alpine (apk)">
+        bottom is available in the Alpine Linux package repository:
+
+        ```bash
+        apk add bottom
+        ```
+
+        Additional packages for shell completions are also available:
+
+        ```bash
+        # Bash completions
+        apk add bottom-bash-completion
+
+        # Fish completions
+        apk add bottom-fish-completion
+
+        # Zsh completions
+        apk add bottom-zsh-completion
+        ```
+      </Tab>
+      <Tab title="Arch Linux (pacman)">
+        bottom is available as an [official Arch package](https://archlinux.org/packages/extra/x86_64/bottom/):
+
+        ```bash
+        sudo pacman -S bottom
+        ```
+
+        For the latest unreleased changes, install `bottom-git` from the AUR:
+
+        ```bash
+        # Using paru
+        paru -S bottom-git
+
+        # Using yay
+        yay -S bottom-git
+        ```
+      </Tab>
+      <Tab title="Debian / Ubuntu (dpkg)">
+        Download and install the `.deb` package for your architecture from the [latest release](https://github.com/ClementTsang/bottom/releases/latest):
+
+        ```bash
+        # x86-64
+        curl -LO https://github.com/ClementTsang/bottom/releases/download/0.12.3/bottom_0.12.3-1_amd64.deb
+        sudo dpkg -i bottom_0.12.3-1_amd64.deb
+
+        # ARM64
+        curl -LO https://github.com/ClementTsang/bottom/releases/download/0.12.3/bottom_0.12.3-1_arm64.deb
+        sudo dpkg -i bottom_0.12.3-1_arm64.deb
+
+        # ARMv7 (armhf)
+        curl -LO https://github.com/ClementTsang/bottom/releases/download/0.12.3/bottom_0.12.3-1_armhf.deb
+        sudo dpkg -i bottom_0.12.3-1_armhf.deb
+
+        # musl (x86-64)
+        curl -LO https://github.com/ClementTsang/bottom/releases/download/0.12.3/bottom-musl_0.12.3-1_amd64.deb
+        sudo dpkg -i bottom-musl_0.12.3-1_amd64.deb
+        ```
+      </Tab>
+      <Tab title="Fedora / RPM">
+        **Via Terra repository:**
+
+        ```bash
+        sudo dnf install --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' \
+          --setopt='terra.gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc' terra-release
+        sudo dnf install bottom
+        ```
+
+        **Via direct RPM download:**
+
+        ```bash
+        curl -LO https://github.com/ClementTsang/bottom/releases/download/0.12.3/bottom-0.12.3-1.x86_64.rpm
+        sudo dnf install ./bottom-0.12.3-1.x86_64.rpm
+        ```
+
+        <Warning>
+          The `atim/bottom` COPR repository appears to be unmaintained and may be outdated. Use Terra or the direct RPM instead.
+        </Warning>
+      </Tab>
+      <Tab title="Other Linux">
+        <CodeGroup>
+          ```bash Gentoo
+          sudo emerge --ask sys-process/bottom
+          ```
+
+          ```bash openSUSE Tumbleweed
+          zypper in bottom
+          ```
+
+          ```bash Solus
+          sudo eopkg it bottom
+          ```
+
+          ```bash Void Linux
+          sudo xbps-install bottom
+          ```
+
+          ```bash Exherbo
+          cave resolve -x repository/rust
+          cave resolve -x bottom
+          ```
+        </CodeGroup>
+      </Tab>
+      <Tab title="Nix">
+        ```bash
+        nix profile install nixpkgs#bottom
+        ```
+
+        Or configure it via [home-manager](https://nix-community.github.io/home-manager):
+
+        ```nix
+        {
+          programs.bottom.enable = true;
+        }
+        ```
+      </Tab>
+      <Tab title="Snap">
+        ```bash
+        sudo snap install bottom
+
+        # Connect required interfaces so the app can access system data
+        sudo snap connect bottom:mount-observe
+        sudo snap connect bottom:hardware-observe
+        sudo snap connect bottom:system-observe
+        sudo snap connect bottom:process-control
+        ```
+      </Tab>
+    </Tabs>
+  </Tab>
+  <Tab title="macOS">
+    <Tabs>
+      <Tab title="Homebrew">
+        ```bash
+        brew install bottom
+        ```
+      </Tab>
+      <Tab title="MacPorts">
+        ```bash
+        sudo port selfupdate
+        sudo port install bottom
+        ```
+      </Tab>
+      <Tab title="Cargo">
+        Install the [`bottom`](https://crates.io/crates/bottom) crate from crates.io. Requires a stable Rust toolchain.
+
+        ```bash
+        rustup update stable
+        cargo install bottom --locked
+        ```
+      </Tab>
+      <Tab title="Nix">
+        ```bash
+        nix profile install nixpkgs#bottom
+        ```
+
+        Or configure it via [home-manager](https://nix-community.github.io/home-manager):
+
+        ```nix
+        {
+          programs.bottom.enable = true;
+        }
+        ```
+      </Tab>
+    </Tabs>
+  </Tab>
+  <Tab title="Windows">
+    <Tabs>
+      <Tab title="winget">
+        ```powershell
+        winget install bottom
+
+        # If you need a more specific app ID:
+        winget install Clement.bottom
+        ```
+
+        To uninstall: use Control Panel, Settings, or `winget uninstall bottom`.
+      </Tab>
+      <Tab title="Scoop">
+        Available in the [Main bucket](https://github.com/ScoopInstaller/Main):
+
+        ```powershell
+        scoop install bottom
+        ```
+      </Tab>
+      <Tab title="Chocolatey">
+        ```powershell
+        choco install bottom
+        ```
+      </Tab>
+      <Tab title="Cargo">
+        Install the [`bottom`](https://crates.io/crates/bottom) crate from crates.io. Requires a stable Rust toolchain.
+
+        ```powershell
+        rustup update stable
+        cargo install bottom --locked
+        ```
+      </Tab>
+      <Tab title="MSI Installer">
+        Download the `.msi` installer from the [latest release page](https://github.com/ClementTsang/bottom/releases/latest) and run it to install bottom as a standard Windows application.
+      </Tab>
+    </Tabs>
+  </Tab>
+  <Tab title="Cross-platform">
+    <Tabs>
+      <Tab title="Conda">
+        ```bash
+        # Add the conda-forge channel
+        conda config --add channels conda-forge
+        conda config --set channel_priority strict
+
+        # Install bottom
+        conda install bottom
+        ```
+      </Tab>
+      <Tab title="mise">
+        ```bash
+        mise use -g bottom@latest
+        ```
+      </Tab>
+    </Tabs>
+  </Tab>
+</Tabs>
+
+## Pre-built binaries
+
+If your package manager is not listed above, you can download a pre-built binary directly:
+
+- [Latest stable release](https://github.com/ClementTsang/bottom/releases/latest)
+- [Latest nightly release](https://bottom.pages.dev/nightly/nightly-release)
+
+Download and extract the archive for your platform and architecture, then run the binary:
+
+```bash
+./btm
+```
+
+To make `btm` available system-wide, move it to a directory on your `PATH` (e.g. `/usr/local/bin` on Linux/macOS).
+
+## Shell completions
+
+Release archives include shell completion files for Bash, Zsh, Fish, PowerShell, Elvish, Fig, and Nushell. They are also bundled together as `completion.tar.gz` in each release.
+
+<Tabs>
+  <Tab title="Bash">
+    Move `btm.bash` to your Bash completions directory:
+
+    ```bash
+    mv btm.bash "${XDG_CONFIG_HOME:-$HOME/.config}/bash_completion"
+    # or system-wide:
+    sudo mv btm.bash /etc/bash_completion.d/btm
+    ```
+  </Tab>
+  <Tab title="Zsh">
+    Move `_btm` to a directory in your `$fpath`:
+
+    ```zsh
+    mv _btm ~/.zfunc/
+    # Make sure ~/.zfunc is in your fpath (add to ~/.zshrc if needed):
+    # fpath=(~/.zfunc $fpath)
+    # autoload -U compinit && compinit
+    ```
+  </Tab>
+  <Tab title="Fish">
+    ```fish
+    mv btm.fish ~/.config/fish/completions/
+    ```
+  </Tab>
+  <Tab title="PowerShell">
+    Add `_btm.ps1` to your PowerShell profile:
+
+    ```powershell
+    # Find your profile path:
+    echo $PROFILE
+
+    # Then append the following line to it:
+    . /path/to/_btm.ps1
+    ```
+  </Tab>
+  <Tab title="Nushell">
+    ```nu
+    source btm.nu
+    ```
+  </Tab>
+  <Tab title="Elvish">
+    The completion file is `btm.elv`. Source it in your Elvish configuration.
+  </Tab>
+  <Tab title="Fig">
+    The completion file is `btm.ts`. Follow the [Fig documentation](https://fig.io) for installation instructions.
+  </Tab>
+</Tabs>

@@ -1,0 +1,74 @@
+---
+title: "Battery"
+description: "Monitor battery charge level, consumption rate, charging state, and health for all batteries on your system."
+---
+
+The battery widget displays information about the batteries on your system.
+
+<Warning>
+  The battery widget requires bottom to be compiled with the `battery` feature enabled, and it will not appear if no batteries are detected on the system.
+</Warning>
+
+## Enabling the widget
+
+The battery widget is not shown by default in standard layouts. You can enable it in one of three ways:
+
+- Pass the `--battery` flag when running `btm`
+- Set `battery = true` in your config file
+- Add the battery widget to a [custom layout](/configuration/layout)
+
+## Features
+
+The battery widget displays the following information for each battery:
+
+| Field | Description |
+| ----- | ----------- |
+| Charge % | Current charge level as a percentage |
+| Consumption | Current power consumption rate |
+| State | Charging state (charging, discharging, full, etc.) |
+| Time to empty/charge | Estimated time remaining based on current state |
+| Health % | Battery health as a percentage |
+
+If your system has multiple batteries, you can switch between them using the keyboard or mouse.
+
+## Key bindings
+
+Key bindings are case-sensitive.
+
+| Binding | Action |
+| ------- | ------ |
+| `←` / `h` / `Alt+H` | Move to the previous battery |
+| `→` / `l` / `Alt+L` | Move to the next battery |
+
+## Mouse bindings
+
+| Binding | Action |
+| ------- | ------ |
+| Left click | Select a battery entry |
+
+## CLI flags
+
+| Flag | Description |
+| ---- | ----------- |
+| `--battery` | Show the battery widget in non-custom layouts |
+
+## Configuration
+
+### Colors
+
+The battery charge bar changes color based on charge level. Set the colors under `[styles.battery]`:
+
+| Option | Applies when | Example |
+| ------ | ------------ | ------- |
+| `high_battery_color` | Charge is above 50% | `high_battery_color = "Green"` |
+| `medium_battery_color` | Charge is between 10% and 50% | `medium_battery_color = "Yellow"` |
+| `low_battery_color` | Charge is below 10% | `low_battery_color = "Red"` |
+
+```toml
+[styles.battery]
+high_battery_color = "Green"
+medium_battery_color = "Yellow"
+low_battery_color = "Red"
+```
+
+Colors can be specified as named colors (e.g. `"Red"`), hex values (e.g. `"#ff0000"`), or RGB triples (e.g. `"255, 0, 0"`).

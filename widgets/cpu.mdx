@@ -1,0 +1,94 @@
+---
+title: "CPU"
+description: "Visualize per-core and average CPU usage over time with a zoomable graph and scrollable legend."
+---
+
+The CPU widget displays CPU usage over a time range as a line graph with a companion legend. You can monitor individual cores, all cores simultaneously, or just the average.
+
+## Features
+
+The CPU widget has two components: the graph and the legend.
+
+- **Graph** — displays usage for the currently selected legend entry as a percentage over time.
+- **Legend** — lists all available entries (per-core threads and an average) with their last recorded usage percentage. Selecting "All" overlays every entry on the graph simultaneously.
+
+You can scroll through legend entries using the keyboard or mouse to choose what the graph displays. The time range shown on the graph is adjustable from 30 seconds to 600 seconds.
+
+<Note>
+  Displaying "All" entries at once can become difficult to follow on systems with many cores or threads.
+</Note>
+
+## Key bindings
+
+Key bindings are case-sensitive.
+
+### Graph
+
+| Binding | Action |
+| ------- | ------ |
+| `+` | Zoom in (decrease time range) |
+| `-` | Zoom out (increase time range) |
+| `=` | Reset zoom |
+
+### Legend
+
+| Binding | Action |
+| ------- | ------ |
+| `↑` / `k` | Move up in the legend |
+| `↓` / `j` | Move down in the legend |
+| `gg` / `Home` | Jump to the first entry |
+| `G` / `End` | Jump to the last entry |
+
+## Mouse bindings
+
+### Graph
+
+| Binding | Action |
+| ------- | ------ |
+| Scroll up/down | Zoom in or out of the graph |
+
+### Legend
+
+| Binding | Action |
+| ------- | ------ |
+| Scroll up/down | Scroll through legend entries |
+| Left click | Select a CPU thread or average to display |
+
+## CLI flags
+
+| Flag | Description |
+| ---- | ----------- |
+| `--cpu_left_legend` | Place the CPU chart legend on the left side instead of the right |
+| `--default_cpu_entry` | Set which CPU entry type is selected by default |
+| `-a`, `--hide_avg_cpu` | Hide the average CPU usage entry from the legend |
+
+## Configuration
+
+### Default entry
+
+Set the default selected CPU entry in the config file:
+
+```toml
+[cpu]
+# One of "all" (default) or "average"/"avg"
+default = "average"
+```
+
+### Colors
+
+Set colors under `[styles.cpu]`:
+
+| Option | Description | Example |
+| ------ | ----------- | ------- |
+| `all_entry_color` | Color of the "All" CPU label | `all_entry_color = "Red"` |
+| `avg_entry_color` | Color of the average CPU label and graph line | `avg_entry_color = "255, 0, 255"` |
+| `cpu_core_colors` | Colors for each CPU thread's label and graph line, applied in order | `cpu_core_colors = ["Red", "Blue", "Green"]` |
+
+```toml
+[styles.cpu]
+all_entry_color = "Cyan"
+avg_entry_color = "Green"
+cpu_core_colors = ["Red", "Blue", "Yellow", "Magenta"]
+```
+
+Colors can be specified as named colors (e.g. `"Red"`), hex values (e.g. `"#ff0000"`), or RGB triples (e.g. `"255, 0, 0"`).

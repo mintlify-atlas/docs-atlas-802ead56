@@ -1,80 +1,140 @@
 ---
 title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+description: "Get up and running with bottom (btm) in minutes. Learn how to launch the app, navigate widgets, and start customizing."
 ---
 
-## Get started in three steps
+<Steps>
+  <Step title="Install bottom">
+    If you haven't installed `btm` yet, follow the [Installation guide](/installation) to get the binary on your system.
 
-Get your documentation site running locally and make your first customization.
+    Verify the installation by checking the version:
 
-### Step 1: Set up your local environment
+    ```bash
+    btm --version
+    ```
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    You should see output like `btm 0.12.3`.
+  </Step>
 
-### Step 2: Deploy your changes
+  <Step title="Launch btm">
+    Start bottom by running:
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    ```bash
+    btm
+    ```
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    The interface will open in your terminal, showing a dashboard of widgets: CPU, memory, and network graphs across the top, with disk, temperature, and process tables below.
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    <Note>
+      For a quick overview of all available command-line flags, run `btm -h`. For full details on every option, run `btm --help`.
+    </Note>
 
-### Step 3: Go live
+    You can also launch with a built-in theme:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    ```bash
+    # Available themes: default, default-light, gruvbox, gruvbox-light, nord, nord-light
+    btm --theme gruvbox
+    ```
+  </Step>
 
-## Next steps
+  <Step title="Navigate between widgets">
+    bottom is keyboard-driven. Use these bindings to move focus between widgets:
 
-Now that you have your docs running, explore these key features:
+    | Action                  | Keybinding                                      |
+    | ----------------------- | ----------------------------------------------- |
+    | Select widget above     | `Ctrl+Up` / `Shift+Up` / `K` / `W`             |
+    | Select widget below     | `Ctrl+Down` / `Shift+Down` / `J` / `S`         |
+    | Select widget to left   | `Ctrl+Left` / `Shift+Left` / `H` / `A`         |
+    | Select widget to right  | `Ctrl+Right` / `Shift+Right` / `L` / `D`       |
+    | Move up within widget   | `Up` / `k`                                      |
+    | Move down within widget | `Down` / `j`                                    |
+    | Quit                    | `q` / `Ctrl+C`                                  |
+
+    You can also **click** any widget with your mouse to focus it.
+
+    <Tip>
+      The vim-style movement keys (`h`, `j`, `k`, `l`) work inside widgets. Use the uppercase versions (`H`, `J`, `K`, `L`) to switch between widgets.
+    </Tip>
+  </Step>
+
+  <Step title="Open the help menu">
+    Press `?` at any time to open the in-app help menu. It shows all available keybindings for the currently selected widget, as well as global shortcuts.
+
+    Press `Esc` or `q` to close the help menu and return to the dashboard.
+
+    ```bash
+    # You can also view a summary of flags outside the app:
+    btm -h
+    ```
+  </Step>
+
+  <Step title="Explore widgets">
+    Each widget has its own set of interactions. Here are some useful ones to try:
+
+    **Expand a widget to full screen:**
+
+    Focus any widget and press `e` to expand it so it fills the entire terminal. Press `e` again or `Esc` to return to the normal layout.
+
+    **Process widget:**
+    - Press `/` to search and filter processes by name.
+    - Press `P` to sort by CPU usage, `M` to sort by memory.
+    - Press `t` to toggle tree mode and view parent/child process relationships.
+    - Press `dd` or `F9` to send a kill signal to the selected process.
+
+    **CPU/Memory/Network graphs:**
+    - Use `+` and `-` (or scroll the mouse wheel) to zoom the time interval in and out.
+
+    <Note>
+      All keybindings are case-sensitive. For example, `p` and `P` do different things in the process widget.
+    </Note>
+  </Step>
+
+  <Step title="Configure bottom">
+    bottom automatically creates a config file on first launch. You can find it at:
+
+    | OS      | Default config path                                        |
+    | ------- | ---------------------------------------------------------- |
+    | Linux   | `~/.config/bottom/bottom.toml`                             |
+    | macOS   | `~/Library/Application Support/bottom/bottom.toml`         |
+    | Windows | `C:\Users\<USER>\AppData\Roaming\bottom\bottom.toml`       |
+
+    To use a custom config file location, pass `--config_location` (or `-C`):
+
+    ```bash
+    btm -C /path/to/my-config.toml
+    ```
+
+    Example config snippet to set a default theme and update rate:
+
+    ```toml
+    [flags]
+    rate = "2s"
+
+    [styles]
+    theme = "gruvbox"
+    ```
+
+    <Tip>
+      The config file supports JSON Schema, so editors with schema support (like VS Code) can provide autocompletion and validation.
+    </Tip>
+  </Step>
+</Steps>
+
+## What's next?
+
+Now that you're up and running, explore more of what bottom can do:
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Command-line options" icon="terminal" href="/configuration/command-line-options">
+    Full reference for all flags and options you can pass to `btm`.
+  </Card>
+  <Card title="Config file reference" icon="file-lines" href="/configuration/config-file">
+    Customize layout, colors, widget behavior, and filters through the TOML config file.
+  </Card>
+  <Card title="General usage" icon="chart-line" href="/usage/general-usage">
+    Keybindings, widget selection, and expansion — how to navigate the interface.
+  </Card>
+  <Card title="Basic mode" icon="sliders" href="/usage/basic-mode">
+    An htop-inspired simplified layout, enabled with `btm --basic`.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

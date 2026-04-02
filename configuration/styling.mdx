@@ -1,0 +1,264 @@
+---
+title: "Styling & themes"
+description: "Apply built-in themes or customize colors and text styles for every component in btm."
+---
+
+bottom supports both built-in themes and fully custom per-component styling.
+
+## Style precedence
+
+When multiple styling sources are configured, they are applied in this order (highest to lowest precedence):
+
+1. Built-in theme set via command-line flag (e.g. `btm --theme gruvbox`)
+2. Custom theme defined in the config file (`[styles.cpu]`, `[styles.memory]`, etc.)
+3. Built-in theme set via the config file (`[styles] theme = "gruvbox"`)
+
+If nothing is set, bottom falls back to the default theme.
+
+## Built-in themes
+
+bottom includes the following built-in themes:
+
+| Theme name | Description |
+|---|---|
+| `"default"` | Default color scheme |
+| `"default-light"` | Default theme for light terminal backgrounds |
+| `"gruvbox"` | [Gruvbox](https://github.com/morhetz/gruvbox) dark theme |
+| `"gruvbox-light"` | Gruvbox theme for light terminal backgrounds |
+| `"nord"` | [Nord](https://www.nordtheme.com/) dark theme |
+| `"nord-light"` | Nord theme for light terminal backgrounds |
+
+### Setting a theme via CLI
+
+```bash
+btm --theme gruvbox
+btm --theme nord-light
+```
+
+### Setting a theme via config file
+
+```toml
+[styles]
+theme = "gruvbox"
+```
+
+## Custom styling
+
+You can override individual colors and text styles for each component using the `[styles.*]` sections in the config file.
+
+### Color formats
+
+Colors can be specified as:
+
+- **Hex**: `"#ffffff"`, `"#fff"`
+- **RGB**: `"255, 255, 255"`
+- **Named colors**:
+
+| Name | Name | Name |
+|---|---|---|
+| `"Black"` | `"DarkGray"` | `"LightBlue"` |
+| `"Red"` | `"LightRed"` | `"LightMagenta"` |
+| `"Green"` | `"LightGreen"` | `"LightCyan"` |
+| `"Yellow"` | `"LightYellow"` | `"White"` |
+| `"Blue"` | `"Cyan"` | |
+| `"Magenta"` | `"Gray"` | |
+
+### Text styling
+
+Text fields accept a TOML table with the following optional fields:
+
+| Field | Type | Description |
+|---|---|---|
+| `color` | String | Foreground color of the text. |
+| `bg_color` | String | Background color of the text. If not set, no background is applied. |
+| `bold` | Boolean | Whether to render the text as bold. |
+
+```toml
+# Full table form
+[styles.widgets]
+widget_title = { color = "LightBlue", bg_color = "Black", bold = true }
+
+# Inline shorthand — set only the foreground color
+[styles.widgets]
+selected_text = "#ffffff"
+```
+
+## Per-component styling
+
+### CPU
+
+Set under `[styles.cpu]`:
+
+| Field | Description | Example |
+|---|---|---|
+| `all_entry_color` | Color of the "All" CPU label | `all_entry_color = "Green"` |
+| `avg_entry_color` | Color of the average CPU label and graph line | `avg_entry_color = "255, 0, 255"` |
+| `cpu_core_colors` | Colors for each CPU core's label and graph line, read in order | `cpu_core_colors = ["Red", "Blue", "Green"]` |
+
+```toml
+[styles.cpu]
+all_entry_color = "Green"
+avg_entry_color = "Red"
+cpu_core_colors = ["LightMagenta", "LightYellow", "LightCyan", "LightGreen", "LightBlue", "Cyan", "Green", "Blue"]
+```
+
+### Memory
+
+Set under `[styles.memory]`:
+
+| Field | Description | Example |
+|---|---|---|
+| `ram_color` | Color of the RAM label and graph line | `ram_color = "LightMagenta"` |
+| `cache_color` | Color of the cache label and graph line (no effect on Windows) | `cache_color = "#ffffff"` |
+| `swap_color` | Color of the swap label and graph line | `swap_color = "255, 0, 255"` |
+| `arc_color` | Color of the ARC label and graph line | `arc_color = "LightCyan"` |
+| `gpu_colors` | Colors for each GPU's memory label and graph line, read in order | `gpu_colors = ["Red", "Blue", "Green"]` |
+
+```toml
+[styles.memory]
+ram_color = "LightMagenta"
+cache_color = "LightRed"
+swap_color = "LightYellow"
+arc_color = "LightCyan"
+gpu_colors = ["LightBlue", "LightRed", "Cyan", "Green", "Blue", "Red"]
+```
+
+### Network
+
+Set under `[styles.network]`:
+
+| Field | Description | Example |
+|---|---|---|
+| `rx_color` | Color of the RX (download) label and graph line | `rx_color = "LightMagenta"` |
+| `tx_color` | Color of the TX (upload) label and graph line | `tx_color = "LightYellow"` |
+| `rx_total_color` | Color of the total RX label in basic mode | `rx_total_color = "0, 0, 0"` |
+| `tx_total_color` | Color of the total TX label in basic mode | `tx_total_color = "#000"` |
+
+```toml
+[styles.network]
+rx_color = "LightMagenta"
+tx_color = "LightYellow"
+rx_total_color = "LightCyan"
+tx_total_color = "LightGreen"
+```
+
+### Battery
+
+Set under `[styles.battery]`:
+
+| Field | Description | Example |
+|---|---|---|
+| `high_battery_color` | Bar color when battery is above 50% | `high_battery_color = "Green"` |
+| `medium_battery_color` | Bar color when battery is between 10% and 50% | `medium_battery_color = "Yellow"` |
+| `low_battery_color` | Bar color when battery is below 10% | `low_battery_color = "Red"` |
+
+```toml
+[styles.battery]
+high_battery_color = "Green"
+medium_battery_color = "Yellow"
+low_battery_color = "Red"
+```
+
+### Tables
+
+Set under `[styles.tables]`:
+
+| Field | Description | Example |
+|---|---|---|
+| `headers` | Text styling for table headers | `headers = { color = "LightBlue", bold = true }` |
+
+```toml
+[styles.tables]
+headers = { color = "LightBlue", bold = true }
+```
+
+### Graphs
+
+Set under `[styles.graphs]`:
+
+| Field | Description | Example |
+|---|---|---|
+| `graph_color` | General color of graph elements | `graph_color = "Gray"` |
+| `legend_text` | Text styling for graph legend labels | `legend_text = { color = "Gray" }` |
+
+```toml
+[styles.graphs]
+graph_color = "Gray"
+legend_text = { color = "Gray" }
+```
+
+### Widget settings
+
+Set under `[styles.widgets]`:
+
+| Field | Description | Example |
+|---|---|---|
+| `border_color` | Color of widget borders | `border_color = "Gray"` |
+| `selected_border_color` | Border color when a widget is selected | `selected_border_color = "LightBlue"` |
+| `widget_title` | Text styling for widget titles | `widget_title = { color = "Gray" }` |
+| `text` | General text styling | `text = { color = "Gray" }` |
+| `selected_text` | Text styling for selected items | `selected_text = { color = "Black", bg_color = "LightBlue" }` |
+| `disabled_text` | Text styling for disabled items | `disabled_text = { color = "DarkGray" }` |
+| `thread_text` | Text styling for process threads (Linux only) | `thread_text = { color = "Green" }` |
+
+```toml
+[styles.widgets]
+border_color = "Gray"
+selected_border_color = "LightBlue"
+widget_title = { color = "Gray" }
+text = { color = "Gray" }
+selected_text = { color = "Black", bg_color = "LightBlue" }
+disabled_text = { color = "DarkGray" }
+
+# Linux only
+thread_text = { color = "Green" }
+```
+
+## Full styles example
+
+```toml
+[styles]
+theme = "default"
+
+[styles.cpu]
+all_entry_color = "Green"
+avg_entry_color = "Red"
+cpu_core_colors = ["LightMagenta", "LightYellow", "LightCyan", "LightGreen", "LightBlue", "Cyan", "Green", "Blue"]
+
+[styles.memory]
+ram_color = "LightMagenta"
+cache_color = "LightRed"
+swap_color = "LightYellow"
+arc_color = "LightCyan"
+gpu_colors = ["LightBlue", "LightRed", "Cyan", "Green", "Blue", "Red"]
+
+[styles.network]
+rx_color = "LightMagenta"
+tx_color = "LightYellow"
+rx_total_color = "LightCyan"
+tx_total_color = "LightGreen"
+
+[styles.battery]
+high_battery_color = "Green"
+medium_battery_color = "Yellow"
+low_battery_color = "Red"
+
+[styles.tables]
+headers = { color = "LightBlue", bold = true }
+
+[styles.graphs]
+graph_color = "Gray"
+legend_text = { color = "Gray" }
+
+[styles.widgets]
+border_color = "Gray"
+selected_border_color = "LightBlue"
+widget_title = { color = "Gray" }
+text = { color = "Gray" }
+selected_text = { color = "Black", bg_color = "LightBlue" }
+disabled_text = { color = "DarkGray" }
+```
+
+<Note>
+  Color support depends on your terminal emulator. Named colors map to your terminal's configured color palette, while hex and RGB values require true-color support.
+</Note>
